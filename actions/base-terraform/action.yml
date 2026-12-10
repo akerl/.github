@@ -17,7 +17,9 @@ runs:
     with:
       submodules: recursive
   - name: Download Terraform
-    run: "./scripts/download_terraform.sh ${{ inputs.tf_version }}"
+    env:
+      TF_VERSION: ${{ inputs.tf_version }}
+    run: "./scripts/download_terraform.sh $TF_VERSION"
     shell: bash
   - name: Init workspace
     run: "~/tfbin/terraform init -upgrade -input=false"
