@@ -4,6 +4,7 @@ policy:
       - author is dependabot
       - author is maintainer
       - approved by maintainer
+      - author is tagger and no files are changed
   disapproval:
     requires:
       permissions:
@@ -31,3 +32,12 @@ approval_rules:
       count: 1
       permissions:
         - maintain
+  - name: author is tagger and no files are changed
+    if:
+      has_author_in:
+        users:
+          - akerl-action-tagger[bot]
+      modified_lines:
+        additions: '= 0'
+        deletions: '= 0'
+        total: '= 0'
