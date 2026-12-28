@@ -62,4 +62,5 @@ runs:
         --base main \
         --head "$branch" \
         --title "Update Terraform to ${LATEST}" \
+        --label mergewhenready \
         --body "Updates .versions/terraform from ${CURRENT} to ${LATEST}."
