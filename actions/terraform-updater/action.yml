@@ -17,6 +17,7 @@ runs:
   - name: Checkout
     uses: actions/checkout@v7
   - name: Check for new Terraform version
+    shell: bash
     id: version
     run: |
       set -euo pipefail
@@ -39,6 +40,7 @@ runs:
       permission-pull-requests: write
   - name: Open PR
     if: steps.version.outputs.current != steps.version.outputs.latest
+    shell: bash
     env:
       GH_TOKEN: ${{ steps.app-auth.outputs.token }}
       CURRENT: ${{ steps.version.outputs.current }}
