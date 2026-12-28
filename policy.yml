@@ -5,6 +5,7 @@ policy:
       - author is maintainer
       - approved by maintainer
       - author is tagger and no files are changed
+      - author is tagger and only versions are changed
   disapproval:
     requires:
       permissions:
@@ -41,3 +42,11 @@ approval_rules:
         additions: '= 0'
         deletions: '= 0'
         total: '= 0'
+  - name: author is tagger and only versions are changed
+    if:
+      has_author_in:
+        users:
+          - akerl-action-tagger[bot]
+      only_changed_files:
+        paths:
+        - "^.versions/\w+$"
