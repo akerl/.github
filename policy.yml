@@ -49,4 +49,4 @@ approval_rules:
           - akerl-action-tagger[bot]
       only_changed_files:
         paths:
-        - "^.versions/\w+$"
+        - ^.versions/\w+$
