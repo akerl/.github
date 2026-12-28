@@ -5,6 +5,10 @@ inputs:
     description: Terraform version
     required: false
     default: 1.15.8
+  tf_version_file:
+    description: Path to a file containing the Terraform version; overrides tf_version if set
+    required: false
+    default: ''
   tf_is_workspace:
     description: If true, run init and plan
     required: false
@@ -19,7 +23,13 @@ runs:
   - name: Download Terraform
     env:
       TF_VERSION: ${{ inputs.tf_version }}
-    run: "./scripts/download_terraform.sh $TF_VERSION"
+      TF_VERSION_FILE: ${{ inputs.tf_version_file }}
+    run: |
+      set -euo pipefail
+      if [[ -n "$TF_VERSION_FILE" ]]; then
+        TF_VERSION="$(tr -d '[:space:]' < "$TF_VERSION_FILE")"
+      fi
+      ./scripts/download_terraform.sh "$TF_VERSION"
     shell: bash
   - name: Init workspace
     run: "~/tfbin/terraform init -upgrade -input=false"
