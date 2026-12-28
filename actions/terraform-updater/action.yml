@@ -1,5 +1,5 @@
 name: Terraform Updater
-description: Update TERRAFORM_VERSION in build.yml workflow
+description: Update Terraform version in .terraform_version
 inputs:
   client-id:
     description: Github App Client ID
@@ -26,7 +26,7 @@ runs:
         echo "Unexpected version string: $latest" >&2
         exit 1
       fi
-      current="$(grep -oP 'TERRAFORM_VERSION: \K\S+' .github/workflows/build.yml)"
+      current="$(tr -d '[:space:]' < .terraform_version)"
       echo "current=$current latest=$latest"
       echo "current=$current" >> "$GITHUB_OUTPUT"
       echo "latest=$latest" >> "$GITHUB_OUTPUT"
@@ -52,7 +52,7 @@ runs:
         echo "Branch $branch already exists; skipping"
         exit 0
       fi
-      sed -i "s/TERRAFORM_VERSION: ${CURRENT}/TERRAFORM_VERSION: ${LATEST}/" .github/workflows/build.yml
+      echo "$LATEST" > .terraform_version
       git config user.name 'github-actions[bot]'
       git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
       git checkout -b "$branch"
@@ -62,4 +62,4 @@ runs:
         --base main \
         --head "$branch" \
         --title "Update Terraform to ${LATEST}" \
-        --body "Updates TERRAFORM_VERSION in build.yml from ${CURRENT} to ${LATEST}."
+        --body "Updates .terraform_version from ${CURRENT} to ${LATEST}."
